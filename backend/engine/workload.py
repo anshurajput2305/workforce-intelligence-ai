@@ -3,8 +3,8 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from backend.config import DEPARTMENTS
-from backend.database import (
+from config import DEPARTMENTS
+from database import (
     fetch_all_employees,
     fetch_all_tasks,
     get_settings,

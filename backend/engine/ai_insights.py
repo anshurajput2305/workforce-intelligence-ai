@@ -4,8 +4,8 @@ from typing import Any, Dict, List, Optional
 
 import httpx
 
-from backend.config import GEMINI_API_KEY, GEMINI_MODEL
-from backend.engine.workload import (
+from config import GEMINI_API_KEY, GEMINI_MODEL
+from engine.workload import (
     build_workload_analysis,
     compute_department_metrics,
     compute_employee_metrics,

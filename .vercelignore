@@ -1,0 +1,11 @@
+.env
+backend/.env
+frontend/.env
+backend/.venv
+backend/data/*.db
+frontend/node_modules
+frontend/dist
+__pycache__
+*.pyc
+.git
+start.ps1

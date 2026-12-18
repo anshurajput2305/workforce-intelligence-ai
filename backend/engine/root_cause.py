@@ -5,19 +5,19 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 import httpx
 import pandas as pd
 
-from backend.config import DEPARTMENTS
-from backend.database import (
+from config import DEPARTMENTS
+from database import (
     fetch_all_employees,
     fetch_all_tasks,
     fetch_department_demand_history,
     get_settings,
 )
-from backend.engine.ai_insights import (
+from engine.ai_insights import (
     _get_active_api_key,
     _get_active_model,
     get_ai_provider_status,
 )
-from backend.engine.workload import (
+from engine.workload import (
     compute_department_metrics,
     compute_employee_metrics,
     compute_redistribution_suggestions,

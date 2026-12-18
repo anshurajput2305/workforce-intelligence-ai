@@ -1,16 +1,22 @@
 import csv
 import io
 import sqlite3
+import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
+
+_BACKEND_DIR = str(Path(__file__).resolve().parent)
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
-from backend.config import DEPARTMENTS
-from backend.database import (
+from config import DEPARTMENTS, IS_VERCEL
+from database import (
     create_employee_record,
     create_task_record,
     delete_employee_record,
@@ -28,18 +34,18 @@ from backend.database import (
     update_employee_record,
     update_task_record,
 )
-from backend.engine.ai_insights import generate_ai_insights, get_ai_provider_status
-from backend.engine.root_cause import (
+from engine.ai_insights import generate_ai_insights, get_ai_provider_status
+from engine.root_cause import (
     get_department_catalog,
     run_root_cause_analysis,
 )
-from backend.engine.workload import (
+from engine.workload import (
     build_dashboard_payload,
     build_workload_analysis,
     compute_department_metrics,
     compute_employee_metrics,
 )
-from backend.schemas import (
+from schemas import (
     EmployeeCreate,
     EmployeeUpdate,
     InsightGenerateRequest,
@@ -48,14 +54,12 @@ from backend.schemas import (
     TaskCreate,
     TaskUpdate,
 )
-from backend.seed import seed_database
+from seed import seed_database
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+def _bootstrap_storage() -> None:
     seed_database(force=False)
-    # Seed an initial AI insight report if history is empty so GET /api/insights is immediately rich
-    if not fetch_insight_history(limit=1):
+    if not IS_VERCEL and not fetch_insight_history(limit=1):
         res = generate_ai_insights()
         save_insight_report(
             source=res["source"],
@@ -64,7 +68,16 @@ async def lifespan(app: FastAPI):
             department_scope="All",
             focus_prompt=None,
         )
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    _bootstrap_storage()
     yield
+
+
+if IS_VERCEL:
+    seed_database(force=False)
 
 
 app = FastAPI(

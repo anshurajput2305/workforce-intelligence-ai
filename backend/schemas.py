@@ -1,6 +1,6 @@
 from typing import List, Optional, Union
 from pydantic import BaseModel, Field, field_validator, model_validator
-from backend.config import DEPARTMENTS, TASK_PRIORITIES, TASK_STATUSES
+from config import DEPARTMENTS, TASK_PRIORITIES, TASK_STATUSES
 
 
 class EmployeeCreate(BaseModel):

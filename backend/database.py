@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from backend.config import DATABASE_PATH
+from config import DATABASE_PATH
 
 
 DEFAULT_SETTINGS: Dict[str, Any] = {
